@@ -1,0 +1,19 @@
+{{- $p := .page }}
+{{- $num := partial "catalogue.html" $p }}
+<li class="entry{{ if .newest }} is-newest{{ end }}" style="--i: {{ .i | default 0 }}">
+  <p class="entry-label">
+    {{- with $num }}<span class="entry-num">{{ . }}</span>{{ end }}
+    <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format site.Params.DateFormat }}</time>
+  </p>
+  <div class="entry-body">
+    <h2 class="entry-title"><a href="{{ $p.RelPermalink }}"><span style="{{ partial "vt-name.html" $p | safeCSS }}">{{ $p.Title }}</span></a>{{ if $p.Draft }} <span class="badge">Draft</span>{{ end }}</h2>
+    {{- if ne ($p.Param "hideSummary") true }}
+    <p class="entry-summary">{{ $p.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}</p>
+    {{- end }}
+    <p class="entry-meta">
+      {{- with .part }}<span>Part {{ . }}</span>{{ end }}
+      <span>{{ $p.ReadingTime }} min read</span>
+      {{- range first 1 ($p.GetTerms "categories") }}<a class="entry-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    </p>
+  </div>
+</li>

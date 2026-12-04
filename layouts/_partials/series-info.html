@@ -1,0 +1,10 @@
+{{- /* Returns {term, parts, part, total} for the page's first series, or nothing. */ -}}
+{{- $out := false -}}
+{{- with .GetTerms "series" -}}
+  {{- $term := index . 0 -}}
+  {{- $parts := $term.Pages.ByDate -}}
+  {{- $n := 0 -}}
+  {{- range $i, $p := $parts }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
+  {{- $out = dict "term" $term "parts" $parts "part" $n "total" (len $parts) -}}
+{{- end -}}
+{{- return $out -}}

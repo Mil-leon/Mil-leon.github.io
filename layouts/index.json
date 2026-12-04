@@ -1,0 +1,16 @@
+{{- $index := slice -}}
+{{- range where site.RegularPages "Section" "in" site.Params.mainSections -}}
+  {{- if not .Params.searchHidden -}}
+  {{- $tags := slice }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
+  {{- $cats := slice }}{{ range .GetTerms "categories" }}{{ $cats = $cats | append .LinkTitle }}{{ end -}}
+  {{- $index = $index | append (dict
+      "title" .Title
+      "permalink" .RelPermalink
+      "date" (.Date | time.Format site.Params.DateFormat)
+      "summary" (.Summary | plainify | htmlUnescape | strings.TrimSpace)
+      "content" .Plain
+      "tags" $tags
+      "categories" $cats) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

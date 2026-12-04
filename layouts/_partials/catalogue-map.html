@@ -1,0 +1,8 @@
+{{- /* Catalogue numbers: YEAR.NNN, counted per year in publish order. Built once per build. */ -}}
+{{- $m := dict -}}
+{{- range (where site.RegularPages "Section" "in" site.Params.mainSections).GroupByDate "2006" -}}
+  {{- range $i, $p := .Pages.ByDate -}}
+    {{- $m = merge $m (dict $p.RelPermalink (printf "%s.%03d" ($p.Date.Format "2006") (add $i 1))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m -}}

@@ -1,0 +1,22 @@
+{{- define "main" }}
+{{- $label := "" }}
+{{- $isSeries := false }}
+{{- if eq .Kind "term" }}
+  {{- $label = .Data.Singular | humanize }}
+  {{- $isSeries = eq .Data.Plural "series" }}
+{{- end }}
+{{- $pages := .RegularPages }}
+{{- if $isSeries }}{{ $pages = $pages.ByDate }}{{ end }}
+<div class="wrap">
+  {{- partial "page-header.html" (dict "page" . "label" $label "count" (len $pages) "rss" true) }}
+  {{- with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  {{- $paginator := .Paginate $pages }}
+  <ol class="entries" aria-label="Posts">
+    {{- range $i, $p := $paginator.Pages }}
+    {{- $part := cond $isSeries (add $i 1 (mul (sub $paginator.PageNumber 1) $paginator.PagerSize)) 0 }}
+    {{- partial "entry.html" (dict "page" $p "i" $i "part" $part) }}
+    {{- end }}
+  </ol>
+  {{- partial "pagination.html" $paginator }}
+</div>
+{{- end }}

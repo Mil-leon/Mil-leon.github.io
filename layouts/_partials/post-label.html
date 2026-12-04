@@ -1,0 +1,11 @@
+{{- $num := partial "catalogue.html" . }}
+<div class="post-label">
+  {{- with $num }}<span class="label-num">{{ . }}</span>{{ end }}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.DateFormat }}</time>
+  <span>{{ .ReadingTime }} min read</span>
+  {{- range .GetTerms "categories" }}<a class="label-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  {{- with .GetTerms "tags" }}<span class="label-tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</span>{{ end }}
+  {{- with (partial "series-info.html" .) }}<a class="label-series" href="{{ .term.RelPermalink }}">Part {{ .part }} of {{ .total }} · {{ .term.LinkTitle }}</a>{{ end }}
+  {{- if .Params.sample }}<span class="label-sample">Sample post, replace or delete</span>{{ end }}
+  {{- if .Draft }}<span class="badge">Draft</span>{{ end }}
+</div>

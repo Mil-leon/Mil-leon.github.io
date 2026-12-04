@@ -1,0 +1,94 @@
+baseURL: https://mil-leon.github.io/
+locale: en-US
+title: Mil
+theme: PaperMod
+
+enableRobotsTXT: true
+enableEmoji: false
+buildDrafts: false
+capitalizeListTitles: false
+buildFuture: false
+
+pagination:
+  pagerSize: 12
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+outputs:
+  home: [HTML, RSS, JSON]
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+      attribute:
+        block: true
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: false
+    lineNos: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
+
+params:
+  env: production
+  title: Mil
+  description: Essays and notes by Mil.
+  author: Mil
+  mainSections: [posts]
+  DateFormat: Jan 2, 2006
+
+  defaultTheme: auto
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowToc: true
+  TocOpen: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowShareButtons: false
+  ShowBreadCrumbs: false
+  ShowWordCount: false
+  disableScrollToTop: true
+
+  homeInfoParams:
+    Title: It’s momentai.
+    Content: Essays and notes by Mil.
+
+  fuseOpts:
+    threshold: 0.35
+    ignorelocation: true
+    minmatchcharlength: 2
+    limit: 12
+    keys: [title, summary, content, tags, categories]
+
+menus:
+  main:
+    - name: Archive
+      pageRef: /archives
+      weight: 10
+    - name: Topics
+      pageRef: /topics
+      weight: 20
+    - name: Now
+      pageRef: /now
+      weight: 30
+    - name: Bookshelf
+      pageRef: /bookshelf
+      weight: 40
+    - name: About
+      pageRef: /about
+      weight: 50

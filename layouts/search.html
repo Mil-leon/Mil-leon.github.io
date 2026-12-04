@@ -1,0 +1,13 @@
+{{- define "main" }}
+<div class="wrap">
+  {{- partial "page-header.html" (dict "page" .) }}
+  <div class="searchbox" id="searchbox">
+    <label class="visually-hidden" for="searchInput">Search posts</label>
+    <span class="searchbox-icon">{{ partial "icon.html" "search" }}</span>
+    <input id="searchInput" type="search" placeholder="Search posts" autocomplete="off" spellcheck="false" maxlength="64" disabled>
+    <kbd class="searchbox-hint">Esc</kbd>
+  </div>
+  <p class="search-status" id="searchStatus" role="status" aria-live="polite">Type to search titles, summaries, and full text.</p>
+  <ol class="search-results" id="searchResults" aria-label="Search results"></ol>
+</div>
+{{- end }}

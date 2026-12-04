@@ -1,0 +1,13 @@
+{{- /* Header for list-like pages. Context: dict page, label, count, rss */ -}}
+{{- $p := .page }}
+<header class="page-header">
+  {{- with .label }}<p class="page-kind">{{ . }}</p>{{ end }}
+  <h1 class="page-title">{{ $p.Title }}</h1>
+  {{- with $p.Description }}<p class="page-dek">{{ . }}</p>{{ end }}
+  {{- if or .count .rss }}
+  <p class="page-meta">
+    {{- with .count }}<span>{{ . }} {{ cond (eq . 1) "post" "posts" }}</span>{{ end }}
+    {{- if .rss }}{{ with $p.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}RSS</a>{{ end }}{{ end }}
+  </p>
+  {{- end }}
+</header>

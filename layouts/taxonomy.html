@@ -1,0 +1,13 @@
+{{- define "main" }}
+<div class="wrap">
+  {{- partial "page-header.html" (dict "page" . "label" "Topics") }}
+  <ul class="term-rows">
+    {{- range .Data.Terms.ByCount }}
+    <li class="term-row">
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+      <span class="term-count">{{ .Count }}</span>
+    </li>
+    {{- end }}
+  </ul>
+</div>
+{{- end }}

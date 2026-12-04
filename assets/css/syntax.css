@@ -1,0 +1,16 @@
+/* Chroma tokens in the wall palette: keywords coral, strings sage, comments muted. */
+.chroma { background: none; }
+.chroma .line { display: block; }
+.chroma .hl { display: block; margin: 0 -24px; padding: 0 24px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.chroma .ln, .chroma .lnt { margin-right: 16px; color: var(--mute); user-select: none; }
+
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--mute); font-style: italic; }
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .ow) { color: var(--accent); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) { color: var(--sage); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo) { color: var(--accent); }
+.chroma :is(.nf, .fm, .nc, .nb, .bp, .ne, .nd) { color: var(--ink); font-weight: 600; }
+.chroma :is(.na, .nv, .vc, .vg, .vi, .vm) { color: var(--sage); }
+.chroma :is(.o, .p) { color: var(--mute); }
+.chroma .gd { color: var(--accent); }
+.chroma .gi { color: var(--sage); }
+.chroma .err { color: var(--accent); text-decoration: underline wavy; }

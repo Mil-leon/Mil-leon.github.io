@@ -1,0 +1,3 @@
+{{- $map := partialCached "catalogue-map.html" "catalogue" "catalogue" -}}
+{{- $n := index $map .RelPermalink | default "" -}}
+{{- return $n -}}

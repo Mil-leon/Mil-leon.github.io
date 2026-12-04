@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#8a8a83" fill-opacity=".14"/>
+  <g fill="none" stroke="#86867f" stroke-width="2">
+    <rect x="1" y="1" width="1598" height="898"/>
+    <path d="M0 0l1600 900M1600 0L0 900" stroke-opacity=".35"/>
+  </g>
+  <circle cx="1540" cy="60" r="10" fill="#e0553d"/>
+  <text x="800" y="462" fill="#86867f" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="34" letter-spacing="4" text-anchor="middle">1600 × 900</text>
+</svg>

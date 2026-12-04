@@ -1,0 +1,11 @@
+{{- with (partial "series-info.html" .) }}
+{{- $cur := $.RelPermalink }}
+<aside class="series" aria-labelledby="series-title">
+  <p class="series-kicker" id="series-title">Part {{ .part }} of {{ .total }} in <a href="{{ .term.RelPermalink }}">{{ .term.LinkTitle }}</a></p>
+  <ol class="series-parts">
+    {{- range .parts }}
+    <li>{{ if eq .RelPermalink $cur }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+</aside>
+{{- end }}

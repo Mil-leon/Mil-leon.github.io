@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-theme="dark">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body class="kind-{{ .Kind }}{{ with .Layout }} layout-{{ . }}{{ end }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main" class="main" tabindex="-1">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{ partialCached "footer.html" . }}
+</body>
+</html>

@@ -1,0 +1,44 @@
+{{- define "main" }}
+<div class="wrap">
+  {{- partial "page-header.html" (dict "page" .) }}
+  {{- with site.Taxonomies.categories }}
+  <section class="topic-block" aria-labelledby="t-cat">
+    <h2 class="topic-h" id="t-cat">Categories</h2>
+    <ul class="shelf-rows">
+      {{- range .ByCount }}
+      {{- $latest := index .Pages.ByDate.Reverse 0 }}
+      <li class="shelf-row">
+        <a class="shelf-name" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+        {{- with .Page.Description }}<p class="shelf-dek">{{ . }}</p>{{ end }}
+        <p class="shelf-meta"><span>{{ .Count }} {{ cond (eq .Count 1) "post" "posts" }}</span><span>Latest: {{ $latest.Title }}</span></p>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- with site.Taxonomies.series }}
+  <section class="topic-block" aria-labelledby="t-series">
+    <h2 class="topic-h" id="t-series">Series</h2>
+    <ul class="shelf-rows">
+      {{- range .ByCount }}
+      <li class="shelf-row">
+        <a class="shelf-name" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+        {{- with .Page.Description }}<p class="shelf-dek">{{ . }}</p>{{ end }}
+        <p class="shelf-meta"><span>{{ .Count }} {{ cond (eq .Count 1) "part" "parts" }}</span></p>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+  {{- with site.Taxonomies.tags }}
+  <section class="topic-block" aria-labelledby="t-tags">
+    <h2 class="topic-h" id="t-tags">Tags</h2>
+    <ul class="tag-cloud">
+      {{- range .Alphabetical }}
+      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}<span>{{ .Count }}</span></a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{- end }}

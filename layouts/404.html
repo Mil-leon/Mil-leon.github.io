@@ -1,0 +1,12 @@
+{{- define "main" }}
+<div class="wrap not-found">
+  <p class="page-kind"><span class="label-num">No. 404</span></p>
+  <h1 class="not-found-title">Nothing hangs here.</h1>
+  <p class="not-found-dek">This page was moved, renamed, or never existed. Try one of these instead.</p>
+  <ul class="not-found-links">
+    <li><a href="{{ "" | relURL }}">Latest posts</a></li>
+    <li><a href="{{ "archives/" | relURL }}">Archive</a></li>
+    <li><a href="{{ "search/" | relURL }}">Search</a></li>
+  </ul>
+</div>
+{{- end }}

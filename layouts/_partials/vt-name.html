@@ -1,0 +1,4 @@
+{{- /* A stable view-transition-name so a title can travel between list and post. */ -}}
+{{- $id := "" -}}
+{{- with .File }}{{ $id = .UniqueID }}{{ end -}}
+{{- return (cond (ne $id "") (printf "view-transition-name: t%s" $id) "") -}}

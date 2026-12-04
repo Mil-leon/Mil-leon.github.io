@@ -1,0 +1,23 @@
+{{- define "main" }}
+{{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" true }}
+{{- $paginator := .Paginate $pages }}
+<div class="wrap">
+  {{- if eq $paginator.PageNumber 1 }}
+  {{- with site.Params.homeInfoParams }}
+  <section class="intro">
+    <h1 class="intro-title">{{ .Title }}</h1>
+    <p class="intro-dek">{{ .Content }}</p>
+  </section>
+  {{- end }}
+  {{- else }}
+  <header class="page-header"><p class="page-kind">Posts</p><h1 class="page-title">Page {{ $paginator.PageNumber }}</h1></header>
+  {{- end }}
+  <ol class="entries" aria-label="Posts">
+    {{- range $i, $p := $paginator.Pages }}
+    {{- partial "entry.html" (dict "page" $p "i" $i "newest" (and (eq $paginator.PageNumber 1) (eq $i 0))) }}
+    {{- end }}
+  </ol>
+  {{- partial "pagination.html" $paginator }}
+</div>
+{{- end }}

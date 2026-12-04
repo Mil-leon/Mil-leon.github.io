@@ -1,0 +1,53 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if and (hugo.IsProduction | or (eq site.Params.env "production")) (ne .Params.robotsNoIndex true) }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+
+<title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.description }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | htmlUnescape | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
+
+{{- /* Theme: apply the stored or system preference before first paint. */}}
+<meta name="theme-color" content="#121211">
+<script>
+  (function () {
+    var d = document.documentElement, t = localStorage.getItem("pref-theme");
+    d.dataset.theme = t === "dark" || t === "light" ? t : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]').content = d.dataset.theme === "dark" ? "#121211" : "#f7f7f5";
+    if (!sessionStorage.getItem("entered")) { d.classList.add("first-visit"); sessionStorage.setItem("entered", "1"); }
+  })();
+</script>
+
+{{- /* Fonts: self-hosted, the two faces every page uses are preloaded. */}}
+<link rel="preload" href="{{ "fonts/hanken-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/source-serif-4-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{- /* Styles */}}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/mil.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+
+{{- /* Script: effects and interactions, deferred. */}}
+{{- $js := resources.Get "js/mil.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+
+{{- if eq .Layout "search" }}
+<link rel="preload" as="fetch" href="{{ "index.json" | relURL }}" crossorigin="anonymous">
+{{- $search := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/fastsearch.js" | js.Build (dict "minify" true "params" (dict "fuseOpts" site.Params.fuseOpts "index" ("index.json" | relURL)))) | resources.Concat "js/search.js" | fingerprint }}
+<script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ site.Title }}">
+{{- end }}
+
+{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+{{- partial "templates/opengraph.html" . }}
+{{- partial "templates/twitter_cards.html" . }}
+{{- partial "templates/schema_json.html" . }}
+{{- end -}}

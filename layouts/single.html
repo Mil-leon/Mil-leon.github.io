@@ -1,0 +1,34 @@
+{{- define "main" }}
+{{- $isPost := in site.Params.mainSections .Section }}
+{{- $hasToc := and $isPost (.Param "ShowToc") (ge (len (findRE `<h[23][ >]` .Content)) 2) }}
+<article class="post wrap{{ if $isPost }} is-post{{ else }} is-page{{ end }}">
+  <header class="post-header">
+    <h1 class="post-title"><span style="{{ partial "vt-name.html" . | safeCSS }}">{{ .Title }}</span></h1>
+    {{- with .Description }}<p class="post-dek">{{ . }}</p>{{ end }}
+    {{- if $isPost }}
+    {{- partial "post-label.html" . }}
+    {{- else if .Params.showUpdated }}
+    <div class="post-label"><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format site.Params.DateFormat }}</time></span>{{ if .Params.sample }}<span class="label-sample">Sample content, replace it</span>{{ end }}</div>
+    {{- else if .Params.sample }}
+    <div class="post-label"><span class="label-sample">Sample content, replace it</span></div>
+    {{- end }}
+  </header>
+  <div class="post-grid">
+    {{- if $hasToc }}
+    <aside class="post-margin">
+      <details class="toc" open>
+        <summary>Contents</summary>
+        {{ .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav id="toc" aria-label="Contents">` | safeHTML }}
+      </details>
+    </aside>
+    {{- end }}
+    <div class="post-body">
+      <div class="prose">{{ .Content }}</div>
+      {{- if $isPost }}
+      {{- partial "series.html" . }}
+      {{- partial "post-nav.html" . }}
+      {{- end }}
+    </div>
+  </div>
+</article>
+{{- end }}
