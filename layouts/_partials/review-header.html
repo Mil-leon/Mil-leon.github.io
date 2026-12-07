@@ -1,0 +1,18 @@
+{{- $b := .Params.book }}
+<header class="post-header review-header">
+  <h1 class="post-title"><span style="{{ partial "vt-name.html" . | safeCSS }}">{{ .Title }}</span></h1>
+  {{- with $b.author }}<p class="review-author">by <span>{{ . }}</span></p>{{ end }}
+  {{- with .Description }}<p class="post-dek">{{ . }}</p>{{ end }}
+  {{- with $b.tier }}
+  {{- $t := upper (printf "%v" .) }}
+  <p class="review-tier">{{ partial "tier.html" $t }}{{ with index site.Params.tiers (lower $t) }}<span>{{ . }}</span>{{ end }}</p>
+  {{- end }}
+  {{- /* Tags only (the Draft badge shows in local preview, never on the live site). */}}
+  {{- $tags := .GetTerms "tags" }}
+  {{- if or $tags .Draft }}
+  <div class="post-label">
+    {{- with $tags }}<span class="label-tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</span>{{ end }}
+    {{- if .Draft }}<span class="badge">Draft</span>{{ end }}
+  </div>
+  {{- end }}
+</header>

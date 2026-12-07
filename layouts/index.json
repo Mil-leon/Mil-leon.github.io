@@ -1,5 +1,5 @@
 {{- $index := slice -}}
-{{- range where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- range where site.RegularPages "Section" "in" (site.Params.mainSections | append "reviews") -}}
   {{- if not .Params.searchHidden -}}
   {{- $tags := slice }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end -}}
   {{- $cats := slice }}{{ range .GetTerms "categories" }}{{ $cats = $cats | append .LinkTitle }}{{ end -}}
@@ -7,7 +7,7 @@
       "title" .Title
       "permalink" .RelPermalink
       "date" (.Date | time.Format site.Params.DateFormat)
-      "summary" (.Summary | plainify | htmlUnescape | strings.TrimSpace)
+      "summary" (partial "summary.html" .)
       "content" .Plain
       "tags" $tags
       "categories" $cats) -}}

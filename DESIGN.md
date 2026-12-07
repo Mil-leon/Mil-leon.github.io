@@ -4,7 +4,7 @@ The blog is a gallery wall. Each post hangs on it, identified by a precisely set
 
 Source of truth: `assets/css/mil.css` (tokens at the top), `assets/css/syntax.css`, `assets/js/mil.js`.
 
-## Theme
+## Colors
 
 Follows the visitor's system setting; the toggle stores an override in `localStorage["pref-theme"]`. `data-theme` on `<html>` is set before first paint.
 
@@ -16,13 +16,15 @@ Follows the visitor's system setting; the toggle stores an override in `localSto
 | `--ink-2`      | `#d2d1cb`                      | `#2f2f2c` | Reading text                                |
 | `--mute`       | `#9b9a93`                      | `#65655e` | Labels, meta, older summaries               |
 | `--line`       | `#2a2a27`                      | `#dcdcd6` | Hairlines (the only dividers)               |
+| `--line-strong`| `#3d3d39`                      | `#c4c4bc` | Stronger hairlines: shelf ledges, plates, chips |
 | `--dot`        | `#ef6a50`                      | `#c8321e` | The sold dot; reading progress              |
 | `--accent`     | `#f28a72`                      | `#b03a22` | Hover colour, links, keywords               |
 | `--sage`       | `#a5c9a9`                      | `#3f6b4b` | Categories and tags, strings                |
+| `--sel`        | `#4d2a22`                      | `#f1d3ca` | Text selection                              |
 
 Rules: no cards, no shadows, no gradients. Hierarchy comes from weight and position. Colour is used for state (dot, hover) and taxonomy (sage), never decoration.
 
-## Type
+## Typography
 
 - **Hanken Grotesk** (variable, self-hosted): logo, nav, titles, headings, every label and meta line.
 - **Source Serif 4** (variable + italic, self-hosted): reading text, ledes, deks (italic).
@@ -47,13 +49,16 @@ Rules: no cards, no shadows, no gradients. Hierarchy comes from weight and posit
 
 ## Components
 
-- **Wall label entry** (`_partials/entry.html`): catalogue number `YEAR.NNN` + date in the margin column; title, summary, `N MIN READ · CATEGORY` in the text column. Whole row is clickable; the category link sits above it. Newest entry carries the dot and full-ink summary.
-- **Post label** (`_partials/post-label.html`): number, date, read time, category, tags, series part, sample flag; hairline above.
+- **Wall label entry** (`layouts/_partials/entry.html`): catalogue number `YEAR.NNN` + date in the margin column; title, summary, `N MIN READ · CATEGORY` in the text column. Whole row is clickable; the category link sits above it. Newest entry carries the dot and full-ink summary.
+- **Post label** (`layouts/_partials/post-label.html`): number, date, read time, category, tags, series part, sample flag; hairline above.
 - **Contents**: margin column, sticky, hairline rows; the section being read gets the dot.
 - **Series**: numbered parts list at the end of the post; "Part n of m" in the label.
 - **Chips** (archive filter): pill outline; pressed = inverted ink.
 - **Code block**: raised ground, hairline border, top bar with language and copy.
 - **Figure**: full text-column width, caption in the label face, click to zoom.
+- **Review header** (`layouts/_partials/review-header.html`, pages in `content/reviews/` with `book:` front matter): title, "by Author", and the tier with its meaning sit flush left like any post title, then the hairline and a tags-only label row (no number, date, or read time). Below the line the cover (`layouts/_partials/review-cover.html`) hangs in a 240px left column beside the review text, tops aligned. Under 820px the cover sits above the text at 168px. Reviews are not blog posts: no contents list, no prev/next, not on the home page, Archive or RSS.
+- **Tier mark** (`layouts/_partials/tier.html`): one letter A–E in a hairline coral square, sized by `font-size`; meanings from `params.tiers`. Shown in the review header and in entry meta where a review is listed (tag pages).
+- **Bookshelf** (`layouts/bookshelf.html`): shelves in order Finished, Reading, On hold (always shown; an empty one is just its name and a 0 count), then Up next when it has books. Shelf name and count in the margin column; covers alone, three to a row in the text column (two under 560px), bottom-aligned on a `--line-strong` ledge that runs the full row. No text under covers: the title and author are the image's alt text and tooltip, and a reviewed book's cover links to its review. A book with no cover image gets a plate: raised ground, hairline border, serif title, caps author.
 
 ## Motion
 
@@ -62,4 +67,5 @@ One vocabulary, `cubic-bezier(.16,1,.3,1)`:
 - Title hover: underline draws in (0.5s) with a coral colour shift (0.25s).
 - First visit per session: home intro and entries settle in, staggered 70ms.
 - Image zoom: FLIP-style scale from its place.
+- Bookshelf, mouse only: covers wait in shadow (dark: 32% opacity, desaturated; light: greyscale at 55% opacity) and light up on hover or keyboard focus, rising 8px and scaling to 1.04 from the ledge over 0.5s. Keyboard focus adds a coral hairline around the cover. Touch screens show covers fully lit.
 All of it is disabled under `prefers-reduced-motion`.

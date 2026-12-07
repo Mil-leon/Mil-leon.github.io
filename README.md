@@ -31,13 +31,21 @@ Front matter fields used by the design:
 
 Footnotes (`[^1]`) move into the right margin on wide screens. Images placed next to the post (a page bundle) get click-to-zoom; the quoted title becomes the caption.
 
+## Write a book review
+
+```sh
+hugo new content reviews/book-title-here
+```
+
+Reviews are not blog posts: they live in `content/reviews/`, stay off the home page, Archive and RSS feed, and are reached from the Bookshelf (and search). The command creates a folder with `index.md` laid out in two sections: Ideas I'm taking away, and Who I'd recommend it to. Save the cover as `cover.jpg` in that folder, then fill in `book:` with the title, author, and a tier from A to E (the tier meanings live in `hugo.yaml` under `params.tiers`). The page shows the cover, title, author and tier. The book joins the Finished shelf automatically, its cover linking to the review, so don't also add it to `data/bookshelf.yaml`.
+
 ## Other pages
 
 - `content/now.md`: update the text and `lastmod`.
-- `data/bookshelf.yaml`: books with `status: reading | finished | next`.
+- `data/bookshelf.yaml`: books that aren't reviewed, with `status: reading | onhold | finished | next`. The Bookshelf always shows Finished, Reading and On hold (an empty one shows just its name and 0); Up next appears once it has a book. The shelf shows covers only: save the image in `assets/books/` (create the folder the first time) and add `cover: the-file-name.jpg` to the book; Hugo resizes it. A book without one gets a plain plate with its title and author.
 - `content/about.md`, `content/categories/*/_index.md` (category descriptions), `content/series/*/_index.md`.
 
-Sample content is flagged with `sample: true` (it shows a "Sample" label). Replace or delete it.
+Text that still needs writing reads "Placeholder for …". A page with `sample: true` in its front matter shows a "Sample" label.
 
 ## Deploy
 

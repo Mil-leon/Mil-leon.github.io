@@ -45,7 +45,7 @@ markup:
 params:
   env: production
   title: Mil
-  description: Essays and notes by Mil.
+  description: Placeholder for site description.
   author: Mil
   mainSections: [posts]
   DateFormat: Jan 2, 2006
@@ -66,7 +66,15 @@ params:
 
   homeInfoParams:
     Title: It’s momentai.
-    Content: Essays and notes by Mil.
+    Content: Placeholder for home intro line.
+
+  # Book review tiers: the letter goes in a review's `book.tier`.
+  tiers:
+    a: Must read
+    b: Worth reading
+    c: Good if the topic interests you
+    d: Skim it
+    e: Skip it
 
   fuseOpts:
     threshold: 0.35

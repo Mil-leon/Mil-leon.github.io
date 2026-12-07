@@ -28,7 +28,7 @@ A personal voice across many topics, not a niche publication. Mil's own line: "I
 - Enabled: client-side search (Fuse.js, PaperMod built-in), tags, archive page, reading time, table of contents on long posts, code copy buttons, RSS.
 - Explicitly excluded: share buttons, comments, analytics.
 - No third-party requests: fonts self-hosted, no CDNs, no trackers.
-- Starter content: three sample posts clearly marked as placeholders to replace, plus an About page.
+- Content: only Mil's own writing. Text not yet written by Mil reads "Placeholder for …"; no sample posts.
 
 ## Brand Commitments
 
@@ -37,7 +37,7 @@ A personal voice across many topics, not a niche publication. Mil's own line: "I
 
 ## Evidence on Hand
 
-No real posts, photos, or bio beyond the line above. Sample posts are placeholders; nothing about Mil's background may be invented.
+First real post: the review of *How to Win Friends and Influence People*. Other pages carry "Placeholder for …" text until Mil writes them; nothing about Mil's background may be invented.
 
 ## Product Principles
 

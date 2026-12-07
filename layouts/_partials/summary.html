@@ -1,0 +1,12 @@
+{{- /* Plain-text summary: front matter `summary`, else `description`, else the first paragraph (never headings). */ -}}
+{{- $s := "" -}}
+{{- with .Params.summary -}}
+  {{- $s = . -}}
+{{- else -}}
+  {{- with .Description -}}
+    {{- $s = . -}}
+  {{- else -}}
+    {{- with findRE `(?s)<p>.*?</p>` .Content 1 }}{{ $s = index . 0 | plainify | htmlUnescape }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (strings.TrimSpace $s) -}}

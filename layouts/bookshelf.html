@@ -1,32 +1,63 @@
 {{- define "main" }}
-{{- $shelves := slice (dict "key" "reading" "title" "Reading now") (dict "key" "finished" "title" "Finished") (dict "key" "next" "title" "Up next") }}
-{{- $books := hugo.Data.bookshelf.books | default slice }}
+{{- /* Finished, Reading and On hold always show (an empty shelf is just its name and 0); Up next only when it has books. */}}
+{{- $shelves := slice
+    (dict "key" "finished" "title" "Finished" "always" true)
+    (dict "key" "reading" "title" "Reading" "always" true)
+    (dict "key" "onhold" "title" "On hold" "always" true)
+    (dict "key" "next" "title" "Up next") }}
+{{- /* Reviewed books come from pages with `book:` front matter; the YAML file holds the rest. */}}
+{{- $reviews := slice }}
+{{- range $p := site.RegularPages }}{{ with $p.Params.book }}
+  {{- $reviews = $reviews | append (dict
+      "title" (.title | default $p.Title)
+      "author" .author
+      "status" "finished"
+      "finished" ($p.Date.Format "2006-01")
+      "url" $p.RelPermalink
+      "img" (partial "review-cover.html" $p)) }}
+{{- end }}{{ end }}
+{{- $reviewed := slice }}{{ range $reviews }}{{ $reviewed = $reviewed | append .title }}{{ end }}
+{{- $books := where (hugo.Data.bookshelf.books | default slice) "title" "not in" $reviewed }}
+{{- range $reviews }}{{ $books = $books | append . }}{{ end }}
 <article class="post wrap is-page">
   <header class="post-header">
     <h1 class="post-title">{{ .Title }}</h1>
     {{- with .Description }}<p class="post-dek">{{ . }}</p>{{ end }}
-    {{- if .Params.sample }}<div class="post-label"><span class="label-sample">Sample books, edit data/bookshelf.yaml</span></div>{{ end }}
   </header>
   {{- with .Content }}<div class="post-grid"><div class="post-body"><div class="prose">{{ . }}</div></div></div>{{ end }}
   {{- range $shelves }}
   {{- $shelf := . }}
   {{- $items := where $books "status" $shelf.key }}
   {{- if eq $shelf.key "finished" }}{{ $items = sort $items "finished" "desc" }}{{ end }}
-  {{- with $items }}
+  {{- if or $items $shelf.always }}
   <section class="shelf" aria-labelledby="shelf-{{ $shelf.key }}">
-    <h2 class="shelf-title" id="shelf-{{ $shelf.key }}">{{ $shelf.title }} <span>{{ len . }}</span></h2>
+    <h2 class="shelf-title" id="shelf-{{ $shelf.key }}">{{ $shelf.title }} <span>{{ len $items }}</span></h2>
+    {{- with $items }}
     <ol class="books">
-      {{- range . }}
+      {{- range $book := . }}
+      {{- /* Cover: a review's own cover, else `cover:` from the YAML file in assets/books/. */}}
+      {{- $img := .img }}
+      {{- if and (not $img) .cover }}
+        {{- $img = resources.Get (path.Join "books" .cover) }}
+        {{- if not $img }}{{ warnf "bookshelf: cover %q for %q not found in assets/books/" .cover .title }}{{ end }}
+      {{- end }}
+      {{- $name := .title }}{{ with .author }}{{ $name = printf "%s by %s" $name . }}{{ end }}
       <li class="book">
-        <p class="book-label">{{ with .finished }}<span>Finished {{ time.AsTime (printf "%s-01" (string .)) | time.Format "Jan 2006" }}</span>{{ end }}{{ with .year }}<span>First published {{ . }}</span>{{ end }}</p>
-        <div class="book-body">
-          <h3 class="book-title">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .title }}{{ with .url }}</a>{{ end }}</h3>
-          <p class="book-author">{{ .author }}</p>
-          {{- with .note }}<p class="book-note">{{ . }}</p>{{ end }}
-        </div>
+        {{- if .url }}<a class="book-cover" href="{{ .url }}" title="{{ $name }}">{{ else }}<div class="book-cover" title="{{ $name }}">{{ end }}
+          {{- with $img }}
+          {{- $c := cond (gt .Width 400) (.Resize "400x webp q82") (.Process "webp q82") }}
+          <img src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="{{ $name }}" loading="lazy" decoding="async">
+          {{- else }}
+          <span class="book-plate">
+            <span class="book-plate-title">{{ $book.title }}</span>
+            {{- with $book.author }}<span class="book-plate-author">{{ . }}</span>{{ end }}
+          </span>
+          {{- end }}
+        {{- if .url }}</a>{{ else }}</div>{{ end }}
       </li>
       {{- end }}
     </ol>
+    {{- end }}
   </section>
   {{- end }}
   {{- end }}

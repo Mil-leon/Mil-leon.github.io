@@ -1,6 +1,6 @@
 ---
 title: Archive
 layout: archives
-description: Every post, by year. Filter by category.
+description: Placeholder for Archive page description.
 summary: archives
 ---

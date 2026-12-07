@@ -1,29 +1,8 @@
-# Sample shelf. Replace with your own books.
-# status: reading | finished | next
-# finished: YYYY-MM (used to sort the Finished shelf, newest first)
-books:
-  - title: Four Thousand Weeks
-    author: Oliver Burkeman
-    year: 2021
-    status: reading
-    note: On the finite amount of time a life contains, and what to do with a list that will never be finished.
-
-  - title: The Design of Everyday Things
-    author: Don Norman
-    year: 1988
-    status: finished
-    finished: 2026-10
-    note: Why people push doors that should be pulled, and what designers owe the people who use their things.
-
-  - title: On Writing Well
-    author: William Zinsser
-    year: 1976
-    status: finished
-    finished: 2026-08
-    note: A short, practical book about cutting clutter from nonfiction.
-
-  - title: A Pattern Language
-    author: Christopher Alexander, Sara Ishikawa, Murray Silverstein
-    year: 1977
-    status: next
-    note: 253 patterns for towns, buildings, and rooms, each one a small argument.
+# Books that are not reviewed. Reviewed books are added to the shelf automatically.
+# Each book:
+#   - title: Book title
+#     author: Author name
+#     status: finished | reading | onhold | next
+#     finished: YYYY-MM      (sorts the Finished shelf, newest first)
+#     cover: file-name.jpg   (optional; save the image in assets/books/)
+books: []

@@ -1,0 +1,10 @@
+{{- /* Formats a "YYYY-MM" string or a date as "Nov 2026". */ -}}
+{{- $out := "" -}}
+{{- if eq (printf "%T" .) "time.Time" -}}
+  {{- $out = . | time.Format "Jan 2006" -}}
+{{- else -}}
+  {{- $s := printf "%v" . -}}
+  {{- if eq (len $s) 7 }}{{ $s = printf "%s-01" $s }}{{ end -}}
+  {{- $out = time.AsTime $s | time.Format "Jan 2006" -}}
+{{- end -}}
+{{- return $out -}}

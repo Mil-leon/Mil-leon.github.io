@@ -1,7 +1,12 @@
 {{- define "main" }}
 {{- $isPost := in site.Params.mainSections .Section }}
-{{- $hasToc := and $isPost (.Param "ShowToc") (ge (len (findRE `<h[23][ >]` .Content)) 2) }}
-<article class="post wrap{{ if $isPost }} is-post{{ else }} is-page{{ end }}">
+{{- /* Reviews live in their own section: post-like reading page, but no blog label, numbering, or prev/next. */}}
+{{- $isReview := isset .Params "book" }}
+{{- $hasToc := and $isPost (not $isReview) (.Param "ShowToc") (ge (len (findRE `<h[23][ >]` .Content)) 2) }}
+<article class="post wrap{{ if or $isPost $isReview }} is-post{{ else }} is-page{{ end }}">
+  {{- if $isReview }}
+  {{- partial "review-header.html" . }}
+  {{- else }}
   <header class="post-header">
     <h1 class="post-title"><span style="{{ partial "vt-name.html" . | safeCSS }}">{{ .Title }}</span></h1>
     {{- with .Description }}<p class="post-dek">{{ . }}</p>{{ end }}
@@ -13,7 +18,9 @@
     <div class="post-label"><span class="label-sample">Sample content, replace it</span></div>
     {{- end }}
   </header>
-  <div class="post-grid">
+  {{- end }}
+  {{- $cover := and $isReview (partial "review-cover.html" .) }}
+  <div class="post-grid{{ if $cover }} has-cover{{ end }}">
     {{- if $hasToc }}
     <aside class="post-margin">
       <details class="toc" open>
@@ -21,6 +28,12 @@
         {{ .TableOfContents | replaceRE `<nav id="TableOfContents">` `<nav id="toc" aria-label="Contents">` | safeHTML }}
       </details>
     </aside>
+    {{- end }}
+    {{- with $cover }}
+    {{- $img := cond (gt .Width 600) (.Resize "600x jpg q86") . }}
+    <figure class="review-cover">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Cover of {{ $.Params.book.title | default $.Title }}" fetchpriority="high" decoding="async">
+    </figure>
     {{- end }}
     <div class="post-body">
       <div class="prose">{{ .Content }}</div>

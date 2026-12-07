@@ -1,0 +1,4 @@
+{{- /* Returns the review's cover image resource, or false. */}}
+{{- $cover := false }}
+{{- with .Params.book }}{{ with .cover }}{{ with $.Resources.Get . }}{{ $cover = . }}{{ end }}{{ end }}{{ end }}
+{{- return $cover }}

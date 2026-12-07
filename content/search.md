@@ -1,6 +1,6 @@
 ---
 title: Search
 layout: search
-description: Press / anywhere on the site to come back here.
+description: Placeholder for Search page description.
 summary: search
 ---

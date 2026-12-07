@@ -1,0 +1,6 @@
+{{- /* Tier mark A–E. Context: the tier letter. Meanings come from params.tiers. */ -}}
+{{- $t := upper (printf "%v" .) -}}
+{{- if in (slice "A" "B" "C" "D" "E") $t -}}
+{{- $meaning := "" }}{{ with site.Params.tiers }}{{ $meaning = index . (lower $t) }}{{ end -}}
+<span class="tier"{{ with $meaning }} title="Tier {{ $t }}: {{ . }}"{{ end }}><span class="visually-hidden">Tier </span>{{ $t }}</span>
+{{- end -}}
