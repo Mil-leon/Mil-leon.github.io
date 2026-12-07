@@ -1,6 +1,7 @@
 {{- define "main" }}
 <div class="wrap">
   {{- partial "page-header.html" (dict "page" .) }}
+  {{- range $key, $map := hugo.Data.maps }}{{ partial "topic-map.html" (dict "key" $key "map" $map) }}{{ end }}
   {{- with site.Taxonomies.categories }}
   <section class="topic-block" aria-labelledby="t-cat">
     <h2 class="topic-h" id="t-cat">Categories</h2>

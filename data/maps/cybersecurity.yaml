@@ -1,0 +1,64 @@
+# A topic map on the Topics page. One file per map; the file name is its key.
+# A topic links to its tag page once a post carries that tag. The tag is the topic
+# name in lowercase with dashes ("Cloud Security" -> cloud-security); to use a
+# different tag, write the topic as:  - { name: Cloud Security, tag: cloud }
+title: Cybersecurity
+areas:
+  - name: Offensive Security
+    topics:
+      - Penetration Testing
+      - Red Teaming
+      - Vulnerability Research
+      - Exploit Development
+      - Bug Bounty
+      - Social Engineering
+
+  - name: Defensive Security
+    topics:
+      - Security Operations (SOC)
+      - Threat Detection & Engineering
+      - Threat Hunting
+      - Purple Teaming
+
+  - name: Response & Investigation
+    topics:
+      - Incident Response
+      - Digital Forensics
+      - Malware Analysis & Reverse Engineering
+      - Threat Intelligence
+
+  - name: Infrastructure & Technical Security
+    topics:
+      - Network Security
+      - Endpoint Security
+      - Cloud Security
+      - Application Security (AppSec)
+      - DevSecOps
+      - Identity & Access Management (IAM)
+      - Cryptography
+      - Data Security / DLP
+      - Security Architecture & Engineering
+      - Vulnerability Management
+      - OT / ICS Security
+      - IoT Security
+      - Mobile Security
+      - AI / ML Security
+
+  - name: Governance & Management
+    topics:
+      - Governance, Risk & Compliance (GRC)
+      - Security Auditing
+      - Privacy & Data Protection
+      - Third-Party / Supply Chain Risk
+      - Business Continuity & Disaster Recovery
+
+  - name: Human Side
+    topics:
+      - Security Awareness & Training
+      - Insider Threat Management
+
+  - name: Specialized
+    topics:
+      - Physical Security
+      - Fraud Prevention
+      - Cyber Warfare

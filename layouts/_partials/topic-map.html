@@ -1,0 +1,30 @@
+{{- /* A topic map: centre, areas, topics. Context: dict "key" (data file name) "map" (its data).
+   The nested list is the content; assets/js/map.js draws the interactive graph from it on wide screens. */}}
+{{- $key := .key }}
+<section class="topic-map" aria-labelledby="map-{{ $key }}">
+  <div class="map" data-map>
+    <div class="map-list">
+      <h2 class="map-root" id="map-{{ $key }}">{{ .map.title }}</h2>
+      <ul class="map-areas">
+        {{- range .map.areas }}
+        <li class="map-area">
+          <h3 class="map-area-name">{{ .name }}<span class="map-count">{{ len .topics }}</span></h3>
+          <ul class="map-topics">
+            {{- range .topics }}
+            {{- $name := . }}{{ $tag := "" }}
+            {{- if reflect.IsMap . }}{{ $name = .name }}{{ $tag = .tag }}{{ end }}
+            {{- $tag = $tag | default (urlize $name) }}
+            {{- $term := index site.Taxonomies.tags $tag }}
+            <li class="map-topic{{ if $term }} is-lit{{ end }}">
+              {{- if $term }}<a href="{{ (site.GetPage (printf "/tags/%s" $tag)).RelPermalink }}">{{ $name }}</a><span class="map-count">{{ len $term }}</span>
+              {{- else }}<span>{{ $name }}</span>{{ end -}}
+            </li>
+            {{- end }}
+          </ul>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    <p class="map-hint">Select an area to open it · Esc to step back</p>
+  </div>
+</section>

@@ -44,6 +44,7 @@ Reviews are not blog posts: they live in `content/reviews/`, stay off the home p
 - `content/now.md`: update the text and `lastmod`.
 - `data/bookshelf.yaml`: books that aren't reviewed, with `status: reading | onhold | finished | next`. The Bookshelf always shows Finished, Reading and On hold (an empty one shows just its name and 0); Up next appears once it has a book. The shelf shows covers only: save the image in `assets/books/` (create the folder the first time) and add `cover: the-file-name.jpg` to the book; Hugo resizes it. A book without one gets a plain plate with its title and author.
 - `content/about.md`, `content/categories/*/_index.md` (category descriptions), `content/series/*/_index.md`.
+- `data/maps/*.yaml`: topic maps shown at the top of the Topics page, one file per map (a centre, its areas, and their topics). A topic links to its tag page once a post uses that tag: the tag is the topic name in lowercase with dashes, or set one with `- { name: Cloud Security, tag: cloud }`.
 
 Text that still needs writing reads "Placeholder for …". A page with `sample: true` in its front matter shows a "Sample" label.
 

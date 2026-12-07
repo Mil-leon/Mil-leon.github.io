@@ -40,6 +40,11 @@
 <script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end }}
 
+{{- if and (eq .Layout "topics") hugo.Data.maps }}
+{{- $map := resources.Get "js/map.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+<script defer src="{{ $map.RelPermalink }}" integrity="{{ $map.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
+
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 
 {{- range .AlternativeOutputFormats }}
